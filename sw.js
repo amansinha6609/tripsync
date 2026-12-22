@@ -4,7 +4,7 @@ addEventListener('install', () => skipWaiting())
 addEventListener('activate', e => e.waitUntil(clients.claim()))
 addEventListener('fetch', e => {
   const { method, mode, url } = e.request
-  const page = mode === 'navigate'
+  const page = mode === 'navigate' && url.split(/[?#]|index\.html/)[0] === registration.scope // not privacy.html or terms.html, which would replace the saved app
   if (method !== 'GET' || !url.startsWith(registration.scope) || !(page || url.includes('/assets/'))) return
   e.respondWith((async () => {
     const cache = await caches.open(CACHE)
